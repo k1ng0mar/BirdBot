@@ -18,7 +18,7 @@ def home():
 def run_flask():
     port = int(os.environ.get("PORT", 8080))  # Render provides PORT env var
     flask_app.run(
-        host='0.0.0.0',          # Must be 0.0.0.0 for external access
+        host='127.0.0.1',        # loopback only; the bot holds an outbound gateway socket
         port=port,
         debug=False,
         use_reloader=False       # Avoid double-run in dev
